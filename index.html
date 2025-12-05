@@ -1,0 +1,78 @@
+<!doctype html>
+ctx.textAlign = 'center';
+ctx.fillText('سباق سيارات - نسخة عربية (اللهجة الأردنية)', w/2, h*0.10);
+}
+
+
+draw(){
+const ctx = this.ctx;
+const w = this.canvas.width;
+const h = this.canvas.height;
+
+
+// رسم الطريق والمشهد
+this.drawRoad();
+
+
+// رسم عقبات
+for(const ob of this.obstacles){
+roundRect(ctx, ob.x, ob.y, ob.w, ob.h, 8, true, false, '#1e90ff');
+// ظل
+ctx.fillStyle = 'rgba(0,0,0,0.15)';
+ctx.fillRect(ob.x+4, ob.y+ob.h-6, ob.w, 6);
+}
+
+
+// رسم اللاعب كسيارة بسيطة
+roundRect(ctx, this.player.x, this.player.y, this.player.width, this.player.height, 10, true, false, this.player.color);
+// نوافذ
+ctx.fillStyle = 'rgba(255,255,255,0.9)';
+ctx.fillRect(this.player.x + this.player.width*0.18, this.player.y + this.player.height*0.12, this.player.width*0.64, this.player.height*0.28);
+
+
+// ظل
+ctx.fillStyle = 'rgba(0,0,0,0.25)';
+ctx.fillRect(this.player.x+6, this.player.y+this.player.height-6, this.player.width, 6);
+}
+}
+
+
+// دالة رسم مستطيل بزوايا مدوّرة ودعمه للألوان الاختيارية
+function roundRect(ctx, x, y, w, h, r, fill=true, stroke=false, color){
+if(color) ctx.fillStyle = color;
+const radius = r;
+ctx.beginPath();
+ctx.moveTo(x + radius, y);
+ctx.arcTo(x + w, y, x + w, y + h, radius);
+ctx.arcTo(x + w, y + h, x, y + h, radius);
+ctx.arcTo(x, y + h, x, y, radius);
+ctx.arcTo(x, y, x + w, y, radius);
+ctx.closePath();
+if(fill) ctx.fill();
+if(stroke) ctx.stroke();
+}
+
+
+// بدء التشغيل
+startGame();
+
+
+// واجهة ذكية: اخفاء أزرار اللمس على الشاشات الكبيرة
+function updateTouchVisibility(){
+const touchWrap = document.getElementById('touchControls');
+if(window.innerWidth < 900) touchWrap.style.display = 'flex'; else touchWrap.style.display = 'none';
+}
+window.addEventListener('resize', updateTouchVisibility);
+updateTouchVisibility();
+
+
+// تلميحات أخيرة: تحسينات ممكن تضيفها
+// - أصوات محرك، تصادم، وموسيقى خلفية
+// - صور و sprites حقيقية بدل الأشكال الهندسية
+// - متجر للسيارات وترقيات
+// - إضافات أداء لموازنة سرعة التوليد على الأجهزة البطيئة
+
+
+</script>
+</body>
+</html>
